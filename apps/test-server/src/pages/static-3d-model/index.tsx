@@ -60,8 +60,10 @@ function App() {
         onError={e => logLine(`Model error ${modelRef.current?.currentSrc}`)}
         onLoad={e => {
           logLine(`Model success ${e.currentTarget.currentSrc}`)
-          setBoundingBoxCenter(e.currentTarget.boundingBoxCenter)
-          setBoundingBoxExtents(e.currentTarget.boundingBoxExtents)
+          const { boundingBoxCenter, boundingBoxExtents } = e.currentTarget
+          if (boundingBoxCenter != null) setBoundingBoxCenter(boundingBoxCenter)
+          if (boundingBoxExtents != null)
+            setBoundingBoxExtents(boundingBoxExtents)
         }}
         onSpatialTap={e => {
           logLine('model onSpatialTap', e.detail.location3D)
