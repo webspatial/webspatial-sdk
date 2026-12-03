@@ -39,7 +39,7 @@ function App() {
   }, [setCurrentTime])
 
   return (
-    <div className="prose max-w-none p-10">
+    <div className="prose max-w-none p-10" style={{ spatial: 'page' }}>
       <CSSTransform onChange={setTransform} />
       <EntityTransform model={modelRef} />
       <Model
@@ -50,11 +50,15 @@ function App() {
         loop={loop}
         stagemode={isOrbit ? 'orbit' : 'none'}
         style={{
+          position: 'relative',
           height: '200px',
           '--xr-depth': '100px',
+          depth: '100px',
           '--xr-back': '50px',
+          insetBack: '50px',
           marginBottom: '20px',
           transform,
+          backgroundColor: 'lightgrey',
         }}
         ref={modelRef}
         onError={e => logLine(`Model error ${modelRef.current?.currentSrc}`)}
@@ -87,6 +91,7 @@ function App() {
           setDragTranslation({ x: 0, y: 0, z: 0 })
         }}
       >
+        <source src="/modelasset/Fox_animated.glb" type="model/gltf-binary" />
         <source
           src="https://webkit.org/demos/model-demos/models/stopwatch.usdz"
           type="model/vnd.usdz+zip"
@@ -95,7 +100,6 @@ function App() {
           src="https://developer.apple.com/augmented-reality/quick-look/models/drummertoy/toy_drummer.usdz"
           type="model/vnd.usdz+zip"
         />
-        <source src="/modelasset/Fox_animated.glb" type="model/gltf-binary" />
         <source
           src="https://developer.apple.com/augmented-reality/quick-look/models/biplane/toy_biplane_realistic.usdz"
           type="model/vnd.usdz+zip"
@@ -230,6 +234,7 @@ function App() {
           '--xr-back': '50px',
           marginTop: 100,
           marginBottom: '20px',
+          backgroundColor: 'lightgrey',
         }}
       >
         <source
