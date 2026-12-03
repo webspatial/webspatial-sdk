@@ -25,8 +25,15 @@ function App() {
     z: 0,
   })
   useEffect(() => {
-    modelRef
-      .current!.ready?.then(() => logLine('ref.current.ready success'))
+    const model = modelRef.current
+    model!.ready
+      ?.then(() => {
+        const { boundingBoxCenter, boundingBoxExtents } = model!
+        if (boundingBoxCenter != null) setBoundingBoxCenter(boundingBoxCenter)
+        if (boundingBoxExtents != null)
+          setBoundingBoxExtents(boundingBoxExtents)
+        logLine('ref.current.ready success')
+      })
       .catch(() => logLine('ref.current.ready error'))
   }, [logLine])
   // Monitor duration and pause state since there is no playback lifecycle events
@@ -62,13 +69,7 @@ function App() {
         }}
         ref={modelRef}
         onError={e => logLine(`Model error ${modelRef.current?.currentSrc}`)}
-        onLoad={e => {
-          logLine(`Model success ${e.currentTarget.currentSrc}`)
-          const { boundingBoxCenter, boundingBoxExtents } = e.currentTarget
-          if (boundingBoxCenter != null) setBoundingBoxCenter(boundingBoxCenter)
-          if (boundingBoxExtents != null)
-            setBoundingBoxExtents(boundingBoxExtents)
-        }}
+        onLoad={e => logLine(`${e.target} load success`)}
         onSpatialTap={e => {
           logLine('model onSpatialTap', e.detail.location3D)
         }}
