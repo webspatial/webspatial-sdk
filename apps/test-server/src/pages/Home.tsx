@@ -68,7 +68,11 @@ export function App() {
               <Model
                 enable-xr
                 src="https://raw.githubusercontent.com/webspatial/test-assets/main/kenney/arcade-machine-color.usdz"
-                style={{ width: '200px', height: '200px' }}
+                style={{
+                  width: '200px',
+                  height: '200px',
+                  backgroundColor: 'lightgrey',
+                }}
               />
             </div>
           </div>
