@@ -59,13 +59,12 @@ function App() {
         style={{
           position: 'relative',
           height: '200px',
-          '--xr-depth': '100px',
-          depth: '100px',
+          '--xr-depth': '300px',
+          depth: '300px',
           '--xr-back': '50px',
           insetBack: '50px',
           marginBottom: '20px',
           transform,
-          backgroundColor: 'lightgrey',
         }}
         ref={modelRef}
         onError={e => logLine(`Model error ${modelRef.current?.currentSrc}`)}
@@ -235,7 +234,6 @@ function App() {
           '--xr-back': '50px',
           marginTop: 100,
           marginBottom: '20px',
-          backgroundColor: 'lightgrey',
         }}
       >
         <source
